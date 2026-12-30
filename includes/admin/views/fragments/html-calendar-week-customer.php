@@ -20,9 +20,9 @@
 				<?php $firstRow = FALSE; ?>
 				<td rowspan="<?php echo count($product_bookings); ?>">
 					<p><b><a class="customer" title="<?php _e('Edit Customer', 'woocommerce-bookings-weekly-calendar'); ?> <?php echo $customer_id; ?>"
-						href="<?php echo admin_url(sprintf('edit-user.php?user_id=%d', $customer_id)); ?>"><?php echo $customer->name; ?></a></b></p>
+						href="<?php echo admin_url(sprintf('edit-user.php?user_id=%d', $customer_id)); ?>"><?php echo esc_html($customer->name); ?></a></b></p>
 						<p><a class="customer" title="<?php _e('Email Customer', 'woocommerce-bookings-weekly-calendar'); ?> <?php echo $customer_id; ?>"
-							href="mailto:<?php echo $customer->email; ?>"><?php echo $customer->email; ?></a></p>
+							href="<?php echo esc_url('mailto:' . $customer->email); ?>"><?php echo esc_html($customer->email); ?></a></p>
 					<?php if ($persons): ?>
 						<ul>
 							<?php foreach ($persons as $status => $count): ?>
